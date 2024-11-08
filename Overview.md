@@ -1,13 +1,14 @@
-Home PV system: 
+## Home PV system
 
 - 36 Sunpower modules
 - PVSx5 Monitor
 - SonnenBatterie Eco16
 - Two Aerovironment 32A Level 2 car chargers
 
-Goals:
+## Goals
 
-Monitor and log 
+### Monitor and log 
 
-- PV module production/consumption, 
+- PV module production/consumption 
 - Sonnen production/consumption
+- 
