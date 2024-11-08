@@ -1,24 +1,24 @@
-## Home PV system
+# Home PV system
 
 - 36 Sunpower modules
 - PVS5x SunPower monitor
 - SonnenBatterie Eco16
 - Two Aerovironment 32A Level 2 car chargers
 
-## Goals
+# Goals
 
-### Monitor and log 
+## Monitor and log 
 
 - PV module production/consumption 
 - Sonnen production/consumption
 - Car charger consumption (future)
 
-## Strategy
+# Strategy
 
 Hack installer ethernet port on the PVS5x to broadcast module-level data.
 
 
-## Resources
+# Resources
 
 - [Scott Gruby's blog](https://blog.gruby.com/2020/04/28/monitoring-a-sunpower-solar-system/comment-page-1/)
 
@@ -26,7 +26,7 @@ Hack installer ethernet port on the PVS5x to broadcast module-level data.
 
 
 
-### Raspberry Pi
+## Raspberry Pi
 
 Disk imager
 
@@ -34,7 +34,7 @@ https://www.raspberrypi.com/software/
 
 
 
-### PiSugar
+## PiSugar
 
 https://github.com/PiSugar/PiSugar/wiki
 
