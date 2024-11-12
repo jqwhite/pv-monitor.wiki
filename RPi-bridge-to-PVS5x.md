@@ -198,11 +198,11 @@ Now when you issue HTTP calls to the Pi, they’ll goto the PVS5x.
 
 ***
 
-# Install PiSugar 3 utilities
+## Setup PiSugar 3 UPS
 
 From [PiSugar 3 Series](https://github.com/PiSugar/PiSugar/wiki/PiSugar-3-Series).
 
-## Software installation
+### Software installation
 
 [PiSugar Power Manager Software](https://github.com/PiSugar/PiSugar/wiki/PiSugar-Power-Manager-(Software))
 
@@ -215,7 +215,7 @@ bash pisugar-power-manager.sh -c release
 
 After the installation is finished, manage the battery by visiting `http://my_pi.local:8421` in your browser. (e.g. `http://cherrypi.local:8421`
 
-## Settings
+### Settings
 
 I turned charging projection on:
 
@@ -223,7 +223,7 @@ I turned charging projection on:
 >
 >When this function is turned on, the fully charged power is approximately equivalent to 80% of the battery power, and the voltage will be limited to about 3.8V. Enabling this function will greatly extend the cycle life of the battery by about 8 times (calculated as the battery cycle life doubles for every 0.1V drop in the charge cut-off voltage). It is recommended to turn it on under long-term charging conditions.
 
-## Commands of controlling pisugar-server systemd service
+### Commands of controlling pisugar-server systemd service
 
 From [PiSugar Docs](https://github.com/PiSugar/PiSugar/wiki/PiSugar-Power-Manager-(Software)#commands-of-controlling-pisugar-server-systemd-service)
 
@@ -247,7 +247,7 @@ sudo systemctl disable pisugar-server
 sudo systemctl enable pisugar-server
 ```
 
-## Commands
+### Commands
 
 Example:
 
