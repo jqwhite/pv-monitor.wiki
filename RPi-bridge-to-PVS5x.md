@@ -28,7 +28,7 @@ network={
 sudo apt-get update
 ```
 
-9. Install ha-proxy
+9. Install `ha-proxy1`
 
 ```
 sudo apt-get install haproxy
