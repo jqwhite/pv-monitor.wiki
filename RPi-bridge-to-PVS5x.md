@@ -8,9 +8,12 @@ From [Scott Gruby's blog](https://blog.gruby.com/2020/04/28/monitoring-a-sunpowe
 - Wavehare Ethernet/USB HUB HAT Expansion Board for Zero WH
 - [PiSugar 3](https://github.com/PiSugar/PiSugar/wiki/PiSugar-3-Series) UPS
 
- 
+## Assemble
 
-## setup RPi Zero WH to act as a proxy
+- Physically install PiSugar 3 and Wavehare Ethernet/USB HUB HAT on the RPi Zero WH
+- Note that power should be provided through the USB-C port on the PiSugar3 from now on.
+
+## Setup Zero WH Proxy
 
 1. Download the [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/)
 2. Select the Raspbian Lite image.
@@ -72,3 +75,20 @@ listen stats
 12. Reboot the Pi.
 
 Now when you issue HTTP calls to the Pi, they’ll goto the PVS5x.
+
+## Install PiSugar 3 utilities
+
+From [PiSugar 3 Series](https://github.com/PiSugar/PiSugar/wiki/PiSugar-3-Series).
+
+### Software installation
+
+Run the following on the RPi:
+
+```
+wget https://cdn.pisugar.com/release/pisugar-power-manager.sh
+bash pisugar-power-manager.sh -c release
+```
+
+After the installation is finished, manage the battery by visiting http://<your raspberry ip>:8421 in your browser. (e.g. `http://cherrypi.local:8421`
+
+
