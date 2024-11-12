@@ -51,7 +51,7 @@ sudo apt-get install haproxy
 
 ***
 
-**The latest install of RPi OS seems to use Network Manager ** (not `dhcpcd`).
+**The latest install of RPi OS seems to use Network Manager** (not `dhcpcd`).
 
 Here’s a summary of the steps we took to configure the Raspberry Pi so that `eth0` (Ethernet) does not set a default gateway, ensuring `wlan0` (Wi-Fi) is used as the primary route:
 
@@ -77,7 +77,7 @@ We checked `/etc/NetworkManager/system-connections/` for existing configuration 
 sudo nano /etc/NetworkManager/system-connections/eth0.nmconnection
 ```
 
--In this file, we configured`eth0` to use DHCP for IP assignment (`method=auto`) but to avoid setting a default route (`never-default=true)`:
+- In this file, we configured`eth0` to use DHCP for IP assignment (`method=auto`) but to avoid setting a default route (`never-default=true)`:
 
 ```
 [connection]
@@ -99,14 +99,14 @@ method=ignore
 
 10.4. Set Permissions and Restart `NetworkManager`
 
--`NetworkManager` requires connection files to have strict permissions, so we set `eth0.nmconnection` to `600` (readable and writable only by `root`):
+- `NetworkManager` requires connection files to have strict permissions, so we set `eth0.nmconnection` to `600` (readable and writable only by `root`):
 
 ```
 sudo chmod 600 /etc/NetworkManager/system-connections/eth0.nmconnection
 
 ```
 
--We then restarted NetworkManager to apply the new configuration:
+- We then restarted NetworkManager to apply the new configuration:
 
 ```
 sudo systemctl restart NetworkManager
