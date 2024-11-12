@@ -47,12 +47,29 @@ sudo apt-get update
 sudo apt-get install haproxy
 ```
 
-10. Modify `/etc/dhcpcd.conf` by adding the following so that the Ethernet going to the PVS6 doesn’t attempt to setup a gateway. If this happens, the Pi no longer responds over WiFi.
+10. ~Modify `/etc/dhcpcd.conf` by adding the following so that the Ethernet going to the PVS6 doesn’t attempt to setup a gateway. If this happens, the Pi no longer responds over WiFi.~
+
+**The latest install of RPi OS seems to use Network Manager.**
+
+Here’s a summary of the steps we took to configure the Raspberry Pi so that `eth0` (Ethernet) does not set a default gateway, ensuring `wlan0` (Wi-Fi) is used as the primary route:
+
+10.1. Identify Active Network Manager
+
+- We began by checking for the presence of `dhclient` and `dhcpcd` (common DHCP clients for managing network connections) and found neither was actively managing the network.
+
+- We then identified that `NetworkManager` was installed, enabled, and running by verifying with:
+
 
 ```
-interface eth0
-nogateway
+sudo systemctl status NetworkManager
+
 ```
+
+  10.2. Locate NetworkManager Configuration Files
+
+  - We checked `/etc/NetworkManager/system-connections/` for existing configuration files and found a Wi-Fi configuration (`preconfigured.nmconnection`), but no dedicated file for the Ethernet interface `eth0`.
+
+
 
 11. Add the following to /etc/haproxy/haproxy.cfg:
 
