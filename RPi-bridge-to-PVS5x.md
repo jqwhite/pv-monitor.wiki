@@ -204,6 +204,8 @@ From [PiSugar 3 Series](https://github.com/PiSugar/PiSugar/wiki/PiSugar-3-Series
 
 ## Software installation
 
+[PiSugar Power Manager Software](https://github.com/PiSugar/PiSugar/wiki/PiSugar-Power-Manager-(Software))
+
 Run the following on the RPi:
 
 ```
@@ -211,6 +213,78 @@ wget https://cdn.pisugar.com/release/pisugar-power-manager.sh
 bash pisugar-power-manager.sh -c release
 ```
 
-After the installation is finished, manage the battery by visiting http://"<your raspberry ip>":8421 in your browser. (e.g. `http://cherrypi.local:8421`
+After the installation is finished, manage the battery by visiting `http://my_pi.local:8421` in your browser. (e.g. `http://cherrypi.local:8421`
 
-## Utility installation
+## Settings
+
+I turned charging projection on:
+
+>PiSugar 3 provides hardware charging protection function.
+>
+>When this function is turned on, the fully charged power is approximately equivalent to 80% of the battery power, and the voltage will be limited to about 3.8V. Enabling this function will greatly extend the cycle life of the battery by about 8 times (calculated as the battery cycle life doubles for every 0.1V drop in the charge cut-off voltage). It is recommended to turn it on under long-term charging conditions.
+
+## Commands of controlling pisugar-server systemd service
+
+From [PiSugar Docs](https://github.com/PiSugar/PiSugar/wiki/PiSugar-Power-Manager-(Software)#commands-of-controlling-pisugar-server-systemd-service)
+
+```
+# reload daemon
+sudo systemctl daemon-reload
+
+# check status
+sudo systemctl status pisugar-server
+
+# start service
+sudo systemctl start pisugar-server
+
+# stop service
+sudo systemctl stop pisugar-server
+
+# disable service
+sudo systemctl disable pisugar-server
+
+# enable service
+sudo systemctl enable pisugar-server
+```
+
+## Commands
+
+Example:
+
+```
+echo "get battery" | nc -q 0 127.0.0.1 8423
+```
+
+
+
+**Command** | **Description** | **Response/Usage**
+-- | -- | --
+get battery | battery level % | battery: [number]
+get battery_i | BAT current in A (PiSugar 2 only) | battery_i: [number]
+get battery_v | BAT votage in V | battery_v: [number]
+get battery_charging | charging status (for new model please use battery_power_plugged and battery_allow_charging to get charging status) | battery_charging: [true\|false]
+get model | pisugar model | model: PiSugar 2
+get battery_led_amount | charging led amount (2 is for new model) | battery_led_amount: [2\|4]
+get battery_power_plugged | charging usb plugged (new model only) | battery_power_plugged: [true\|false]
+get battery_charging_range | charging range restart_point% stop_point% (new model only) | battery_charging_range: [number, number]
+get battery_allow_charging | whether charging is allowed when usb is plugged (new model only) | battery_allow_charging: [true\|false]
+get rtc_time | rtc clock | rtc_time: [ISO8601 time string]
+get rtc_alarm_enabled | rtc wakeup alarm enable | rtc_alarm_enabled: [true\|false]
+get rtc_alarm_time | rtc wakeup alarm time | rtc_alarm_time: [ISO8601 time string]
+get alarm_repeat | rtc wakeup alarm repeat in weekdays (127=1111111) | alarm_repeat: [number]
+get button_enable | custom button enable status | button_enable: [single\|double\|long] [true\|false]
+get button_shell | shell script when button is clicked | button_shell: [single\|double\|long] [shell]
+get safe_shutdown_level | auto shutdown level | safe_shutdown_level: [number]
+get safe_shutdown_delay | auto shutdown delay | safe_shutdown_delay: [number]
+rtc_pi2rtc | sync time pi => rtc |  
+rtc_rtc2pi | sync time rtc => pi |  
+rtc_web | sync time web => rtc & pi |  
+rtc_alarm_set | set rtc wakeup alarm | rtc_alarm_set [ISO8601 time string] [repeat]
+rtc_alarm_disable | disable rtc wakeup alarm |  
+set_button_enable | auto shutdown level % | set_button_enable [single\|double\|long] [0\|1]
+set_button_shell | auto shutdown level | safe_shutdown_level [single\|double\|long] [shell]
+set_safe_shutdown_level | set auto shutdown level % | safe_shutdown_level [number]
+set_safe_shutdown_delay | set auto shutdown delay in second | safe_shutdown_delay [number]
+set_battery_charging_range | set charging range | set_battery_charging_range [number, number]
+
+
