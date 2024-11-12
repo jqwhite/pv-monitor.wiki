@@ -13,7 +13,7 @@ From [Scott Gruby's blog](https://blog.gruby.com/2020/04/28/monitoring-a-sunpowe
 - Physically install PiSugar 3 and Wavehare Ethernet/USB HUB HAT on the RPi Zero WH
 - Note that power should be provided through the USB-C port on the PiSugar3 from now on.
 
-## Setup Zero WH Proxy
+## Setup HAProxy on the RPi Zero WH
 
 1. Download the [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/)
 2. Select the Raspbian Lite image.
