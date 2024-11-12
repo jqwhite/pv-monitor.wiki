@@ -10,7 +10,7 @@ From [Scott Gruby's blog](https://blog.gruby.com/2020/04/28/monitoring-a-sunpowe
 
  
 
-## RPi Zero WH setup
+## setup RPi Zero WH to act as a proxy
 
 1. Download the [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/)
 2. Select the Raspbian Lite image.
