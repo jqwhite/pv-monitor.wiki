@@ -76,11 +76,11 @@ listen stats
 
 Now when you issue HTTP calls to the Pi, they’ll goto the PVS5x.
 
-## Install PiSugar 3 utilities
+# Install PiSugar 3 utilities
 
 From [PiSugar 3 Series](https://github.com/PiSugar/PiSugar/wiki/PiSugar-3-Series).
 
-### Software installation
+## Software installation
 
 Run the following on the RPi:
 
@@ -91,4 +91,4 @@ bash pisugar-power-manager.sh -c release
 
 After the installation is finished, manage the battery by visiting http://<your raspberry ip>:8421 in your browser. (e.g. `http://cherrypi.local:8421`
 
-
+## Utility installation
