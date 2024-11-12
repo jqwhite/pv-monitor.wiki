@@ -31,7 +31,7 @@ network={
 ```
 5. Add a file called `ssh` at the root of the image. This file should be empty.
 6. Assign a static IP address mapping on your router for the Pi.
-7. Boot the Raspberry Pi. Login using username: pi password: raspberry
+7. ~Boot the Raspberry Pi. Login using username: pi password: raspberry~ (use the disk imager to set up a custom password; keep username `pi`)
 8. Update the OS using the following command
 
 ```
