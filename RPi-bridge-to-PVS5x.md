@@ -1,5 +1,7 @@
 # Configuring the Raspberry Pi as a bridge to the PVS5x
 
+From [Scott Gruby's blog](https://blog.gruby.com/2020/04/28/monitoring-a-sunpower-solar-system):
+
 1. Download the [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/)
 2. Select the Raspbian Lite image.
 3. Write the image to an SD card.
