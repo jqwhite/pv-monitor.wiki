@@ -138,7 +138,7 @@ The Ethernet interface `eth0` is now configured without a default route, allowin
 
 
 
-11. Add the following to /etc/haproxy/haproxy.cfg:
+11. Add the following to `/etc/haproxy/haproxy.cfg`:
 
 ```
 frontend http-in
@@ -153,12 +153,50 @@ listen stats
     stats enable
     stats uri /
     stats refresh 10s
-    stats admin if LOCALHOST
+    stats admin if { src 127.0.0.1 }
+    stats auth <my_username>:<my_password>  # Replace with a secure username and password
 ````
 
-12. Reboot the Pi.
+12. Restart the HAProxy Service:
+
+After updating the `systemd` service or creating the script, restart `HAProxy` to apply the new configuration:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl restart haproxy
+```
+
+Results in
+
+```
+pi@cherrypi:/etc/haproxy $ sudo nano haproxy.cfg 
+pi@cherrypi:/etc/haproxy $ sudo systemctl daemon-reload
+pi@cherrypi:/etc/haproxy $ sudo systemctl restart haproxy
+pi@cherrypi:/etc/haproxy $ sudo systemctl status  haproxy
+● haproxy.service - HAProxy Load Balancer
+     Loaded: loaded (/lib/systemd/system/haproxy.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2024-11-12 11:19:21 MST; 6s ago
+       Docs: man:haproxy(1)
+             file:/usr/share/doc/haproxy/configuration.txt.gz
+   Main PID: 5875 (haproxy)
+      Tasks: 2 (limit: 387)
+        CPU: 1.987s
+     CGroup: /system.slice/haproxy.service
+             ├─5875 /usr/sbin/haproxy -Ws -f /etc/haproxy/haproxy.cfg -p /run/haproxy.pid -S /run/haproxy-master.sock
+             └─5906 /usr/sbin/haproxy -Ws -f /etc/haproxy/haproxy.cfg -p /run/haproxy.pid -S /run/haproxy-master.sock
+
+Nov 12 11:19:18 cherrypi systemd[1]: Starting haproxy.service - HAProxy Load Balancer...
+Nov 12 11:19:21 cherrypi haproxy[5875]: [NOTICE]   (5875) : New worker (5906) forked
+Nov 12 11:19:21 cherrypi haproxy[5875]: [NOTICE]   (5875) : Loading success.
+Nov 12 11:19:21 cherrypi systemd[1]: Started haproxy.service - HAProxy Load Balancer.
+pi@cherrypi:/etc/haproxy $ 
+```
+
+13. Reboot the Pi.
 
 Now when you issue HTTP calls to the Pi, they’ll goto the PVS5x.
+
+***
 
 # Install PiSugar 3 utilities
 
