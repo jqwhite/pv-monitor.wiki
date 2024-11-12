@@ -211,6 +211,6 @@ wget https://cdn.pisugar.com/release/pisugar-power-manager.sh
 bash pisugar-power-manager.sh -c release
 ```
 
-After the installation is finished, manage the battery by visiting http://<your raspberry ip>:8421 in your browser. (e.g. `http://cherrypi.local:8421`
+After the installation is finished, manage the battery by visiting http://"<your raspberry ip>":8421 in your browser. (e.g. `http://cherrypi.local:8421`
 
 ## Utility installation
