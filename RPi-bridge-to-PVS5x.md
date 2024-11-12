@@ -1,11 +1,21 @@
-# Configuring the Raspberry Pi as a bridge to the PVS5x
+# Configuring the Raspberry Pi Zero WH as a bridge to the PVS5x
 
-From [Scott Gruby's blog](https://blog.gruby.com/2020/04/28/monitoring-a-sunpower-solar-system):
+From [Scott Gruby's blog](https://blog.gruby.com/2020/04/28/monitoring-a-sunpower-solar-system).
+
+## Components
+
+- Raspberry Pi Zero WH with pre-soldered GPIO headers
+- Wavehare Ethernet/USB HUB HAT Expansion Board for Zero WH
+- [PiSugar 3](https://github.com/PiSugar/PiSugar/wiki/PiSugar-3-Series) UPS
+
+ 
+
+## RPi Zero WH setup
 
 1. Download the [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/)
 2. Select the Raspbian Lite image.
 3. Write the image to an SD card.
-4. Create a file called wpa_supplicant.conf at the root of the image with the following:
+4. Create a file called `wpa_supplicant.conf` at the root of the image with the following:
 
 ```
 
@@ -19,10 +29,10 @@ network={
 }
 
 ```
-5. Add a file called ssh at the root of the image. This file should be empty.
+5. Add a file called `ssh` at the root of the image. This file should be empty.
 6. Assign a static IP address mapping on your router for the Pi.
 7. Boot the Raspberry Pi. Login using username: pi password: raspberry
-8. Update the OS using
+8. Update the OS using the following command
 
 ```
 sudo apt-get update
