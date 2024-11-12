@@ -51,6 +51,8 @@ sudo apt-get install haproxy
 
 **The latest install of RPi OS seems to use Network Manager.**
 
+(not `dhcpcd`).
+
 Here’s a summary of the steps we took to configure the Raspberry Pi so that `eth0` (Ethernet) does not set a default gateway, ensuring `wlan0` (Wi-Fi) is used as the primary route:
 
 10.1. Identify Active Network Manager
@@ -65,9 +67,78 @@ sudo systemctl status NetworkManager
 
 ```
 
-  10.2. Locate NetworkManager Configuration Files
+10.2. Locate NetworkManager Configuration Files
 
-  - We checked `/etc/NetworkManager/system-connections/` for existing configuration files and found a Wi-Fi configuration (`preconfigured.nmconnection`), but no dedicated file for the Ethernet interface `eth0`.
+We checked `/etc/NetworkManager/system-connections/` for existing configuration files and found a Wi-Fi configuration (`preconfigured.nmconnection`), but no dedicated file for the Ethernet interface `eth0`.
+
+10.3. Create a Custom Configuration for `eth0`
+
+- Since no Ethernet configuration file existed, we created a new file called `eth0.nmconnection` to specify settings for `eth0`:
+
+```
+sudo nano /etc/NetworkManager/system-connections/eth0.nmconnection
+
+```
+
+-In this file, we configured`eth0` to use DHCP for IP assignment (`method=auto`) but to avoid setting a default route (`never-default=true)`:
+
+```
+[connection]
+id=eth0
+type=ethernet
+interface-name=eth0
+autoconnect=true
+
+[ethernet]
+mac-address-blacklist=
+
+[ipv4]
+method=auto
+never-default=true
+
+[ipv6]
+method=ignore
+
+```
+10.4. Set Permissions and Restart `NetworkManager`
+
+-`NetworkManager` requires connection files to have strict permissions, so we set `eth0.nmconnection` to `600` (readable and writable only by `root`):
+
+```
+sudo chmod 600 /etc/NetworkManager/system-connections/eth0.nmconnection
+
+```
+
+-We then restarted NetworkManager to apply the new configuration:
+
+```
+sudo systemctl restart NetworkManager
+
+```
+
+10.5. Verify Routing Table
+
+Finally, we verified the routing table with ip route to confirm the configuration:
+
+
+```
+ip route
+
+```
+
+The output shows that only `wlan0` had a default route, confirming that no default route was set for `eth0`. This setup ensures that `wlan0` is used as the primary network route while `eth0` can still connect locally.
+
+```
+pi@cherrypi:/etc/NetworkManager/system-connections $ ip route
+default via 192.168.4.1 dev wlan0 proto dhcp src 192.168.4.74 metric 600 
+192.168.4.0/22 dev wlan0 proto kernel scope link src 192.168.4.74 metric 600 
+pi@cherrypi:/etc/NetworkManager/system-connections $ 
+
+```
+
+10.6 Result
+
+The Ethernet interface `eth0` is now configured without a default route, allowing `wlan0` to handle all default routing, as desired. This setup is ideal for scenarios where you want the Wi-Fi connection to act as the main gateway while still utilizing Ethernet for local connections.
 
 
 
