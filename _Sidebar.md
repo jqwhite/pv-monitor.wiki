@@ -1,6 +1,6 @@
 [Overview](https://github.com/jqwhite/pv-monitor/wiki/Overview)
 
-One.
+[Project description](https://github.com/jqwhite/pv-monitor.wiki.git)
 
 Two.
 
