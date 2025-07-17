@@ -36,7 +36,7 @@ In case Geno's repo is unavailable, it can be installed from [my fork](https://g
 
 ***
 
-** instructions from Geno's README **
+**Instructions from [Geno's README](https://github.com/ginoledesma/sunpower-pvs-exporter/blob/master/README.md)**
 
 About
 =====
