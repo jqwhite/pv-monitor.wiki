@@ -1,6 +1,6 @@
 * [Overview](https://github.com/jqwhite/pv-monitor/wiki/Overview)
 
-* [Project description](https://github.com/jqwhite/pv-monitor.wiki.git)
+* [Project description](https://github.com/jqwhite/pv-monitor/wiki/pv%E2%80%90monitor)
 
 * [Raspberry Pi bridge to PVS5x](https://github.com/jqwhite/pv-monitor/wiki/RPi-bridge-to-PVS5x)
 
