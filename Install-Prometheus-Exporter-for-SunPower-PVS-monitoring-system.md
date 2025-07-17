@@ -1,6 +1,6 @@
 ***
 
-## Overview
+# Overview
 
 `cherrypi.local` is acting as a bridge between the PVS5x and my local network.
 
@@ -14,7 +14,7 @@ For analysis, I will run Prometheus and Grafana on a separate Raspberry Pi 4 (`p
 
 ***
 
-## Sources
+# Sources
 
 Sunpower PVS Exporter from [Geno Ledesma](https://github.com/ginoledesma)
 
