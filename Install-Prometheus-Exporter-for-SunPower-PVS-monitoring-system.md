@@ -254,3 +254,5 @@ Example Grafana Dashboards
 ![PVS Supervisor Dashboard](docs/pvs_supervisor_panel_config.png) - [Panel Config](docs/pvs_supervisor_panel_config.json) 
 
 
+![xxx](https://github.com/ginoledesma/sunpower-pvs-exporter/blob/master/docs/summary_screen.png)
+
