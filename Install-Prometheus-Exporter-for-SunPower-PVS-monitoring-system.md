@@ -1,6 +1,6 @@
 ***
 
-*Overview*
+## Overview
 
 `cherrypi.local` is acting as a bridge between the PVS5x and my local network.
 
@@ -14,7 +14,7 @@ For analysis, I will run Prometheus and Grafana on a separate Raspberry Pi 4 (`p
 
 ***
 
-*Sources*
+## Sources
 
 Sunpower PVS Exporter from [Geno Ledesma](https://github.com/ginoledesma)
 
@@ -24,7 +24,7 @@ Sunpower PVS Exporter from [Geno Ledesma](https://github.com/ginoledesma)
 
 [Notes from Geno](https://github.com/ginoledesma/sunpower-pvs-exporter/blob/master/sunpower_pvs_notes.md) about configuring a bridge and details about the HTTP API from the PVS.
 
-*Installation*
+# Installation
 
 I installed the exporter on a Raspberry Pi 4 with 8GB of RAM (`pecanpi.local`) connected to an UPS.
 
@@ -36,7 +36,7 @@ In case Geno's repo is unavailable, it can be installed from [my fork](https://g
 
 ***
 
-*Instructions from [Geno's README](https://github.com/ginoledesma/sunpower-pvs-exporter/blob/master/README.md)*
+# Instructions from [Geno's README](https://github.com/ginoledesma/sunpower-pvs-exporter/blob/master/README.md)
 
 About
 =====
