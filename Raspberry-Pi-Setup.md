@@ -50,3 +50,5 @@ enable telemetry
 
 ## Setup Grafana
 
+
+## Setup Grafana Kiosk
