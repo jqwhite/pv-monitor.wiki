@@ -1,5 +1,7 @@
 # Raspberry Pi 4 setup
 
+## Setup Raspberry Pi
+
 FYI: "4B" has an ethernet port ("4A" does not).
 
 Need to install the desktop to run Grafana kiosk on an attached HDMI display.
@@ -42,4 +44,9 @@ eject media when finished
 enable telemetry
 
 ```
+
+## Setup Prometheus
+
+
+## Setup Grafana
 
