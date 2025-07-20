@@ -2,10 +2,11 @@
 
 FYI: "4B" has an ethernet port ("4A" does not).
 
-Need to install the desktop to run Grafana kiosk on an attached HDMI display (
+Need to install the desktop to run Grafana kiosk on an attached HDMI display.
 
-- On my iMac, download Raspberry Pi Imager for MacOS.
-- Setup options:
+On my iMac, download Raspberry Pi Imager for MacOS.
+
+Setup options:
 
 ```
 device:  raspberry pi 4
@@ -14,7 +15,7 @@ Storage: MicroSD media
 
 ```
 
-- Settings:
+Settings:
 
 ```
 General
@@ -42,4 +43,3 @@ enable telemetry
 
 ```
 
-- 
